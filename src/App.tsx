@@ -132,39 +132,46 @@ export default function App() {
   };
 
   const applyPreset = (preset: 'conservative' | 'balanced' | 'stress') => {
-    const cfg = CURRENCIES[inputs.currency];
     if (preset === 'conservative') {
       setInputs((prev) => ({
         ...prev,
-        corpus: cfg.defaultCorpus,
-        monthlyWithdrawal: Math.round((cfg.defaultCorpus * 0.04) / 12 / cfg.withdrawalStep) * cfg.withdrawalStep,
+        monthlyWithdrawal: Math.max(0, Math.round((prev.corpus * 0.04) / 12)),
         annualReturnRate: 9.0,
         inflationRate: 5.5,
-        years: 30,
         adjustWithdrawalForInflation: true,
       }));
     } else if (preset === 'balanced') {
       setInputs((prev) => ({
         ...prev,
-        corpus: cfg.defaultCorpus,
-        monthlyWithdrawal: cfg.defaultWithdrawal,
         annualReturnRate: 10.5,
         inflationRate: 6.0,
-        years: 25,
         adjustWithdrawalForInflation: true,
       }));
     } else {
       setInputs((prev) => ({
         ...prev,
-        corpus: cfg.defaultCorpus,
-        monthlyWithdrawal: Math.round((cfg.defaultWithdrawal * 1.4) / cfg.withdrawalStep) * cfg.withdrawalStep,
         annualReturnRate: 8.5,
         inflationRate: 7.5,
-        years: 25,
         adjustWithdrawalForInflation: true,
       }));
     }
   };
+
+  const activePreset =
+    inputs.adjustWithdrawalForInflation &&
+    inputs.annualReturnRate === 9.0 &&
+    inputs.inflationRate === 5.5 &&
+    Math.abs(inputs.monthlyWithdrawal - Math.round((inputs.corpus * 0.04) / 12)) <= 1
+      ? 'conservative'
+      : inputs.adjustWithdrawalForInflation &&
+          inputs.annualReturnRate === 10.5 &&
+          inputs.inflationRate === 6.0
+        ? 'balanced'
+        : inputs.adjustWithdrawalForInflation &&
+            inputs.annualReturnRate === 8.5 &&
+            inputs.inflationRate === 7.5
+          ? 'stress'
+          : null;
 
   const handleReset = () => {
     const cfg = CURRENCIES[inputs.currency];
@@ -227,21 +234,33 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => applyPreset('conservative')}
-                className="px-2.5 py-2 sm:py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md transition-colors cursor-pointer whitespace-nowrap"
+                className={`px-2.5 py-2 sm:py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                  activePreset === 'conservative'
+                    ? 'bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-300'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800'
+                }`}
               >
                 4% Rule
               </button>
               <button
                 type="button"
                 onClick={() => applyPreset('balanced')}
-                className="px-2.5 py-2 sm:py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md transition-colors cursor-pointer whitespace-nowrap"
+                className={`px-2.5 py-2 sm:py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                  activePreset === 'balanced'
+                    ? 'bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-300'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800'
+                }`}
               >
                 Balanced
               </button>
               <button
                 type="button"
                 onClick={() => applyPreset('stress')}
-                className="px-2.5 py-2 sm:py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-md transition-colors cursor-pointer whitespace-nowrap"
+                className={`px-2.5 py-2 sm:py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                  activePreset === 'stress'
+                    ? 'bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-300'
+                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800'
+                }`}
               >
                 High Inflation
               </button>

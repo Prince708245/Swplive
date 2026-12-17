@@ -1,0 +1,6 @@
+{
+  "name": "Meridian SWP",
+  "description": "Systematic Withdrawal Plan (SWP) calculator with inflation indexing, real purchasing power projections, interactive charts, and year-by-year cashflow schedule.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

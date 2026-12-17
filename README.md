@@ -1,11 +1,19 @@
-<div align="center">
+# Meridian SWP
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+A modern React + TypeScript Systematic Withdrawal Plan (SWP) calculator with inflation indexing, real purchasing power projections, interactive charts, CSV export, and local scenario bookmarking.
 
-  <h1>Built with AI Studio</h2>
+## Live Hosting on GitHub Pages
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+This repository includes a preconfigured GitHub Actions workflow (`.github/workflows/deploy.yml`) and relative asset configuration (`base: './'` in `vite.config.ts`) for GitHub Pages.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+1. Push/sync this project to your GitHub repository.
+2. Open your repository on GitHub and go to **Settings → Pages**.
+3. Under **Build and deployment → Source**, select **GitHub Actions**.
+4. Wait ~1 minute for the **Deploy to GitHub Pages** workflow in the **Actions** tab to finish, then open the live URL shown in **Settings → Pages**.
 
-</div>
+## Local Development
+
+```bash
+npm install
+npm run dev
+```
